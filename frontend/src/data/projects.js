@@ -92,7 +92,7 @@ export const profile = {
   socials: [
     { label: "GitHub", href: "https://github.com/Devvv118" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-arun-a64598358/" },
-    { label: "Resume", href: "https://drive.google.com/file/d/1IX91QbykJWcoK7uPIFlffFeBxHPdjAxa/view?usp=sharing" },
+    { label: "Resume", href: "https://drive.google.com/file/d/1smKAxuCywOdxI8juyAE46E_RMEd114mQ/view?usp=sharing" },
   ],
   skills: [
     { group: "Languages", items: ["Python", "JavaScript", "C/C++", "SQL", "Java (Basics)", "Rust (Basics)"] },
