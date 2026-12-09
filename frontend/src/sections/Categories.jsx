@@ -5,7 +5,7 @@ import { projects } from "../data/projects";
 
 const MotionLink = motion.create(Link);
 // Pick the three featured tiles by slug, so reordering or adding projects never changes them.
-const FEATURED_SLUGS = ["io-workload-classifier", "portfolio-intelligence-platform", "data-analyst-agent"];
+const FEATURED_SLUGS = ["io-workload-classifier", "illiquid-bond-valuation", "drone-security-agent"];
 const featured = FEATURED_SLUGS.map((s) => projects.find((p) => p.slug === s)).filter(Boolean);
 
 export default function Categories() {

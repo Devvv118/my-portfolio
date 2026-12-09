@@ -31,6 +31,29 @@ const schematics = {
       "M72 108V114M168 108V114M72 114H168M120 114V120",
     ],
   },
+  // A price line inside its uncertainty range, above the pipeline stages.
+  "illiquid-bond-valuation": {
+    b: [
+      [14, 104, 56, 26, true], [92, 104, 56, 26], [170, 104, 56, 26],
+    ],
+    l: [
+      "M70 117H92", "M148 117H170",
+      "M14 54L58 40L102 48L146 22L190 30L226 10",
+      "M14 86L58 76L102 88L146 66L190 78L226 62",
+    ],
+    chart: "M14 70L58 58L102 68L146 44L190 54L226 36",
+    dots: [[58, 58], [146, 44], [226, 36]],
+  },
+  // Video and telemetry feed a pipeline, then a database that the agent reads.
+  "drone-security-agent": {
+    b: [
+      [10, 18, 56, 34], [10, 98, 56, 34],
+      [92, 54, 56, 42, true],
+      [174, 18, 56, 34], [174, 98, 56, 34],
+    ],
+    l: ["M66 35H79V75H92", "M66 115H79V75", "M148 75H161V35H174", "M161 75V115H174", "M202 52V98"],
+    dots: [[38, 35], [38, 115]],
+  },
   "data-analyst-agent": {
     b: [
       [20, 14, 70, 26, true], [150, 14, 70, 26],

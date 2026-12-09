@@ -18,6 +18,38 @@ export const projects = [
   },
   {
     id: "02",
+    slug: "illiquid-bond-valuation",
+    title: "Illiquid Bond Valuation & Uncertainty Calibration Engine",
+    short: "Bond Valuation",
+    category: "ML / Quant Finance",
+    kind: "Personal Project",
+    description:
+      "An engine that prices rarely traded bonds, giving each one a price range and a confidence flag that sends uncertain valuations to a human.",
+    stack: ["Python", "LightGBM", "NumPy", "pandas", "Docker"],
+    github: "https://github.com/Devvv118/illiquid-bond-valuation",
+    live: "", // deployment URL (leave empty until it exists)
+    demo: "", // demo video: YouTube/Vimeo link or .mp4 path (empty = "coming soon")
+    variant: "wave",
+    warmAccent: "navy",
+  },
+  {
+    id: "03",
+    slug: "drone-security-agent",
+    title: "Drone Security Analyst Agent",
+    short: "Drone Security Agent",
+    category: "AI Agents / Vision",
+    kind: "Personal Project",
+    description:
+      "Turns drone video and telemetry into searchable events and severity-ranked alerts, with an agent that answers plain-English questions about the day.",
+    stack: ["Python", "VLM", "LangChain", "SQLite", "OpenCV", "Streamlit"],
+    github: "https://github.com/Devvv118/drone-security-agent",
+    live: "", // deployment URL (leave empty until it exists)
+    demo: "", // demo video: YouTube/Vimeo link or .mp4 path (empty = "coming soon")
+    variant: "network",
+    warmAccent: "navy",
+  },
+  {
+    id: "04",
     slug: "portfolio-intelligence-platform",
     title: "Portfolio Intelligence & Cloud Monitoring Platform",
     short: "Intelligence & Monitoring",
@@ -33,7 +65,7 @@ export const projects = [
     warmAccent: "navy",
   },
   {
-    id: "03",
+    id: "05",
     slug: "data-analyst-agent",
     title: "Data Analyst Agent",
     short: "Data Analyst Agent",
@@ -49,7 +81,7 @@ export const projects = [
     warmAccent: "navy",
   },
   {
-    id: "04",
+    id: "06",
     slug: "virtual-teaching-assistant",
     title: "Virtual Teaching Assistant",
     short: "Teaching Assistant",
@@ -64,7 +96,7 @@ export const projects = [
     warmAccent: "gold",
   },
   {
-    id: "05",
+    id: "07",
     slug: "vehicle-rental-system",
     title: "Vehicle Rental System",
     short: "Vehicle Rental",
@@ -92,7 +124,7 @@ export const profile = {
   socials: [
     { label: "GitHub", href: "https://github.com/Devvv118" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/dev-arun-a64598358/" },
-    { label: "Resume", href: "https://drive.google.com/file/d/1smKAxuCywOdxI8juyAE46E_RMEd114mQ/view?usp=sharing" },
+    { label: "Resume", href: "https://drive.google.com/file/d/1q0uMUIdGBynFBFk4l-sRaZCZUyMa2AvI/view?usp=sharing" },
   ],
   skills: [
     { group: "Languages", items: ["Python", "JavaScript", "C/C++", "SQL", "Java (Basics)", "Rust (Basics)"] },

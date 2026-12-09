@@ -4,8 +4,9 @@
 // Fields: about (Overview), responsibilities ("What I did"), learning ("What I learnt")
 // Optional extra fields: how ("How it works"), decisions ("Design decisions"); shown only when set.
 // Set responsibilities or learning to null to hide that section on the project page.
-// Slugs: io-workload-classifier, portfolio-intelligence-platform, data-analyst-agent,
-//        virtual-teaching-assistant, vehicle-rental-system
+// Slugs: io-workload-classifier, illiquid-bond-valuation, drone-security-agent,
+//        portfolio-intelligence-platform, data-analyst-agent, virtual-teaching-assistant,
+//        vehicle-rental-system
 const placeholder = {
   about: `*Project write-up coming soon.*
 
@@ -45,6 +46,46 @@ The goals: over 95% accuracy in telling workloads apart, fewer p95/p99 latency s
 - Balancing autonomy against safety: how simulation, rate limits, rollback and a circuit breaker let a system act on its own without being reckless.
 - Turning separately built pieces (models, streaming, services) into one coherent system by agreeing on interfaces first.
 - Working with Kafka in practice: topics, consumer groups, and designing around a swappable messaging layer.`,
+  },
+
+  "illiquid-bond-valuation": {
+    about: `*Personal Project.*  
+  **Solo Project**
+
+Many bonds trade so rarely that there is no recent price to go by. This engine values them anyway: for each bond it reports a price, a range that targets 90% coverage of the next trade, the comparable trades behind it and a confidence flag.
+
+All data is synthetic, which means the true spread is known and error can be measured. It does not prove accuracy on a real market.`,
+    responsibilities: `- **Valuation model:** combined a comparable-trades baseline with monotonic LightGBM quantile regression, cutting spread error by 20% against the baseline (mean of 10 unseen seeds).
+- **Uncertainty calibration:** implemented adaptive conformal prediction for the price ranges, reaching 90.1% next-trade coverage against a 90% target.
+- **Human review:** added confidence flags that refer uncertain valuations to a person.
+- **Reproducibility and speed:** delivered a Dockerized pipeline with 97 automated tests, including no-lookahead checks, and a p99 quote latency of 10.5 ms for a single bond.`,
+    decisions: `- **Baseline first, model second.** Comparable trades give an explainable estimate, and the model only learns the correction to it.
+- **Calibrate instead of assuming a distribution.** Conformal calibration works on top of any quantile model, and adapts after each trading day.
+- **Never look ahead.** Training, calibration and testing are strictly time ordered, and today's trades reach the calibrator only after today's valuations are made.
+- **Be open about the limits.** A sudden +200 bps shock drops coverage to 47% for the first 10 days. An optional circuit breaker recovers part of that.`,
+    learning: `- A price is more useful with an honest range around it, and that range has to be measured, not assumed.
+- Preventing lookahead takes explicit tests, not just care while writing the code.
+- Calibration that holds in normal markets can fail under a sudden shock, so stress testing matters.`,
+  },
+
+  "drone-security-agent": {
+    about: `*Personal Project.*  
+  **Solo Project**
+
+A docked drone patrols a fixed property. This system takes in its telemetry and video frames, logs what it sees, raises rule-based alerts and indexes every frame, so the owner can search by time, zone or object, or just ask a question in plain English.
+
+It runs end to end on synthetic data with no API key, and uses Gemini for real video and for the question-answering agent.`,
+    responsibilities: `- **Detection:** used a vision-language model to turn video frames into structured, searchable events.
+- **Alerting:** built a 12-rule engine for security and drone health alerts, ranked by severity.
+- **Agent:** developed a LangChain agent with 5 database-backed tools that answers questions about the day's activity from indexed SQLite (FTS5) data.
+- **Reliability:** added per-frame caching and explicit failure handling, validated by 128 automated tests.`,
+    decisions: `- **AI for perception, code for decisions.** The model reads images and answers questions, while alerts come from deterministic rules that are predictable and testable.
+- **A failed analysis is never "nothing happened".** The frame is stored as unprocessed with the reason, and the agent reports the gap.
+- **Ground the agent.** Its tools only read the database, and it is told not to invent sightings.
+- **Swappable analyzer.** Text and vision analyzers return the same frame structure, so nothing downstream changes between them.`,
+    learning: `- Putting a vision model behind a strict data contract keeps the rest of the system simple and testable.
+- Handling model failures openly matters as much as handling successful results, especially for security.
+- Keeping safety-critical logic out of the model makes behaviour much easier to test and explain.`,
   },
 
   "virtual-teaching-assistant": {

@@ -31,6 +31,8 @@ function Section({ label, title, children }) {
 const diagrams = {
   "portfolio-intelligence-platform": { alt: "Serverless pipeline: scheduled Lambdas, Gmail and Gemini, DynamoDB, API Gateway and the dashboard", darkVariant: true },
   "io-workload-classifier": { alt: "Architecture of the autonomous storage control plane: telemetry, streaming backbone, ML inference, control plane, actuation and serving", darkVariant: true, zoom: true },
+  "illiquid-bond-valuation": { alt: "Bond valuation pipeline: inputs, price-to-spread conversion, comparable-trade baseline, quantile models, conformal calibration, confidence flags, outputs and evaluation", darkVariant: true, zoom: true },
+  "drone-security-agent": { alt: "Drone security pipeline: inputs, perception, rule engine, SQLite storage, query layer, agent and interfaces", darkVariant: true, zoom: true },
   "data-analyst-agent": { alt: "File-aware analysis and code execution flow", darkVariant: true },
   "virtual-teaching-assistant": { alt: "Course question answering flow", darkVariant: true },
 };
