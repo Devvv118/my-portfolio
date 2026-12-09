@@ -55,7 +55,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="w-full shrink-0 rounded-2xl border border-transparent bg-navy p-4 text-cream shadow-[0_26px_50px_-26px_rgba(20,20,24,0.5)] ring-1 ring-gold/60 dark:shadow-[0_28px_50px_-24px_rgba(0,0,0,0.6)] dark:ring-0 dark:border-gold/40 dark:bg-warm-ink md:mt-10 md:w-auto md:p-5">
+          <div className="w-full shrink-0 rounded-2xl border border-transparent bg-navy p-4 text-cream shadow-[0_26px_50px_-26px_rgba(20,20,24,0.5)] ring-1 ring-gold/60 dark:shadow-[0_28px_50px_-24px_rgba(0,0,0,0.6)] dark:ring-0 dark:border-gold/40 dark:bg-warm-ink md:mt-20 md:w-auto md:p-5 lg:mr-24 xl:mr-48">
             <span className="font-mono text-[10px] tracking-[0.2em] text-gold">CONNECT</span>
             <div className="mt-3 flex flex-row flex-wrap gap-2 md:flex-col md:flex-nowrap">
               {profile.socials.map((s) => (
